@@ -13,7 +13,7 @@
                     colors: {
                         parchment: {
                             50: '#fdfbf7',
-                            100: '#fbf7ee',
+                            100: '#2e2416',
                             200: '#f5edd7',
                             300: '#ebdcb6',
                             400: '#dfc690',
@@ -21,30 +21,31 @@
                             900: '#1e1a12'
                         },
                         leather: {
-                            700: '#3f2516',
-                            800: '#2c180d',
-                            900: '#1b0e07',
-                            950: '#120904'
+                            700: '#5d3a1e',
+                            800: '#4a2c17',
+                            900: '#2c1a0c',
+                            950: '#1d1006'
                         },
                         ink: {
-                            100: '#e5e7eb',
-                            200: '#c5c9d3',
-                            400: '#8b92a5',
-                            700: '#2b3142',
-                            800: '#181c28',
-                            900: '#0e111a',
-                            950: '#07090e'
+                            100: '#33291a',
+                            200: '#4c3d27',
+                            300: '#6f5c3e',
+                            400: '#857252',
+                            700: '#e6d9b8',
+                            800: '#fffdf6',
+                            900: '#fbf4e1',
+                            950: '#f4ead0'
                         },
-                        amberGold: '#e5a93c',
-                        warmGold: '#f3c262',
-                        vermillion: '#d94b34',
-                        forestSage: '#34d399',
-                        celestialTeal: '#38bdf8'
+                        amberGold: '#b07f1d',
+                        warmGold: '#d9a441',
+                        vermillion: '#c0392b',
+                        forestSage: '#5f8f6a',
+                        celestialTeal: '#5b7a72'
                     },
                     fontFamily: {
                         book: ['Newsreader', 'Georgia', 'serif'],
                         title: ['Cinzel', 'Playfair Display', 'serif'],
-                        typewriter: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
+                        typewriter: ['Courier Prime', 'JetBrains Mono', 'Courier New', 'monospace'],
                         sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
                     }
                 }
@@ -56,38 +57,40 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
-            background-color: #0d0f17;
-            color: #fbf7ee;
+            background-color: #f3ead2;
+            color: #2e2416;
             font-family: 'Newsreader', Georgia, serif;
-            background-image: 
-                radial-gradient(rgba(229, 169, 60, 0.04) 1px, transparent 0),
-                radial-gradient(rgba(217, 75, 52, 0.03) 1px, transparent 0);
-            background-size: 32px 32px, 64px 64px;
+            background-image:
+                radial-gradient(rgba(122, 90, 40, 0.055) 1px, transparent 0),
+                radial-gradient(rgba(176, 127, 29, 0.045) 1px, transparent 0),
+                repeating-linear-gradient(0deg, rgba(90, 64, 30, 0.028) 0 1px, transparent 1px 5px),
+                repeating-linear-gradient(90deg, rgba(90, 64, 30, 0.028) 0 1px, transparent 1px 5px);
+            background-size: 32px 32px, 64px 64px, auto, auto;
         }
 
         .font-book { font-family: 'Newsreader', Georgia, serif; }
         .font-title { font-family: 'Cinzel', serif; }
-        .font-typewriter { font-family: 'JetBrains Mono', monospace; }
+        .font-typewriter { font-family: 'Courier Prime', 'JetBrains Mono', monospace; }
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-track { background: #0e111a; }
-        ::-webkit-scrollbar-thumb { background: #2c180d; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #e5a93c; }
+        ::-webkit-scrollbar-track { background: #e9dcbc; }
+        ::-webkit-scrollbar-thumb { background: #8a6a3b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b07f1d; }
 
         .leather-border {
-            border: 1px solid #3c2314;
-            box-shadow: 0 10px 30px -10px rgba(18, 9, 4, 0.8);
+            border: 1px solid #6b4423;
+            box-shadow: 0 12px 28px -12px rgba(74, 44, 23, 0.45), inset 0 0 0 1px rgba(255, 252, 240, 0.55);
         }
 
         .parchment-glow {
-            box-shadow: 0 0 25px rgba(229, 169, 60, 0.12);
+            box-shadow: 0 0 25px rgba(176, 127, 29, 0.18), 0 18px 35px -18px rgba(74, 44, 23, 0.35);
         }
 
         .wax-seal {
-            box-shadow: inset 0 2px 4px rgba(255,255,255,0.2), 0 4px 10px rgba(0,0,0,0.5);
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.35), 0 4px 10px rgba(60, 20, 8, 0.45);
         }
 
         .ink-reservoir-fill {
@@ -104,6 +107,24 @@
 
         .card-flip {
             perspective: 1000px;
+        }
+
+        /* --- Atelier overrides: warm the few hard-coded dark spots --- */
+        /* the writing-desk panel that used a hard-coded dark hex */
+        [class*="bg-[#12151e]"] {
+            background-color: #eee0ba !important;
+            background-image: repeating-linear-gradient(0deg, rgba(90, 64, 30, 0.03) 0 1px, transparent 1px 5px);
+        }
+        /* modal scrims become warm leather-brown instead of flat black */
+        .bg-black\/85 {
+            background-color: rgba(43, 28, 12, 0.62) !important;
+        }
+        /* masthead gets a classic double rule, like a bound journal */
+        header {
+            border-bottom: 4px double #6b4423 !important;
+        }
+        input, textarea {
+            caret-color: #b07f1d;
         }
     </style>
 </head>
