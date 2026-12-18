@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mythos: Creative Writing Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: {
+                            50: '#fdfbf7',
+                            100: '#fbf7ee',
+                            200: '#f5edd7',
+                            300: '#ebdcb6',
+                            400: '#dfc690',
+                            800: '#3e3423',
+                            900: '#1e1a12'
+                        },
+                        leather: {
+                            700: '#3f2516',
+                            800: '#2c180d',
+                            900: '#1b0e07',
+                            950: '#120904'
+                        },
+                        ink: {
+                            100: '#e5e7eb',
+                            200: '#c5c9d3',
+                            400: '#8b92a5',
+                            700: '#2b3142',
+                            800: '#181c28',
+                            900: '#0e111a',
+                            950: '#07090e'
+                        },
+                        amberGold: '#e5a93c',
+                        warmGold: '#f3c262',
+                        vermillion: '#d94b34',
+                        forestSage: '#34d399',
+                        celestialTeal: '#38bdf8'
+                    },
+                    fontFamily: {
+                        book: ['Newsreader', 'Georgia', 'serif'],
+                        title: ['Cinzel', 'Playfair Display', 'serif'],
+                        typewriter: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0d0f17;
+            color: #fbf7ee;
+            font-family: 'Newsreader', Georgia, serif;
+            background-image: 
+                radial-gradient(rgba(229, 169, 60, 0.04) 1px, transparent 0),
+                radial-gradient(rgba(217, 75, 52, 0.03) 1px, transparent 0);
+            background-size: 32px 32px, 64px 64px;
+        }
+
+        .font-book { font-family: 'Newsreader', Georgia, serif; }
+        .font-title { font-family: 'Cinzel', serif; }
+        .font-typewriter { font-family: 'JetBrains Mono', monospace; }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #0e111a; }
+        ::-webkit-scrollbar-thumb { background: #2c180d; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #e5a93c; }
+
+        .leather-border {
+            border: 1px solid #3c2314;
+            box-shadow: 0 10px 30px -10px rgba(18, 9, 4, 0.8);
+        }
+
+        .parchment-glow {
+            box-shadow: 0 0 25px rgba(229, 169, 60, 0.12);
+        }
+
+        .wax-seal {
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.2), 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .ink-reservoir-fill {
+            transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fountain-flow {
+            animation: fountainPulse 4s ease-in-out infinite alternate;
+        }
+        @keyframes fountainPulse {
+            0% { opacity: 0.7; transform: translateY(0); }
+            100% { opacity: 1; transform: translateY(-2px); }
+        }
+
+        .card-flip {
+            perspective: 1000px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amberGold selection:text-black">
+
+    <!-- Top Altar & Studio Navigation Bar -->
+    <header class="border-b border-leather-800 bg-ink-950/95 backdrop-blur sticky top-0 z-50 px-4 sm:px-6 py-3.5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl border border-amberGold/40 bg-amberGold/10 flex items-center justify-center text-amberGold shadow-md shadow-amberGold/10">
+                    <i class="fa-solid fa-feather-pointed text-lg fountain-flow"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-title text-base sm:text-lg font-black tracking-widest text-parchment-100">MYTHOS</span>
+                        <span class="text-[9px] font-sans uppercase tracking-widest px-2 py-0.5 rounded border border-leather-800 bg-ink-900 text-amberGold font-medium">The Writer's Bureau</span>
+                    </div>
+                    <p class="text-[11px] font-sans text-ink-400 hidden sm:block">An Analog Sanctuary for the Unbridled Imagination</p>
+                </div>
+            </div>
+
+            <!-- Top Header Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- 15-Minute Focus Sprint Timer Header Trigger -->
+                <button id="btn-top-sprint" class="px-3 py-1.5 rounded-xl border border-amberGold/50 bg-amberGold/10 hover:bg-amberGold/20 text-xs font-sans text-amberGold font-bold flex items-center gap-1.5 transition shadow-sm" title="Start 15-Minute Writing Sprint">
+                    <i id="top-sprint-icon" class="fa-solid fa-hourglass-start text-xs"></i>
+                    <span id="top-sprint-label">15m Sprint</span>
+                </button>
+
+                <!-- Ambient Atelier Audio Toggle -->
+                <button id="btn-toggle-audio" class="px-3 py-1.5 rounded-xl border border-leather-800 bg-ink-900 hover:border-amberGold text-xs font-sans text-ink-200 flex items-center gap-1.5 transition" title="Toggle Procedural Rain & Fireplace">
+                    <i id="audio-icon" class="fa-solid fa-volume-xmark text-amberGold"></i>
+                    <span id="audio-label" class="hidden sm:inline">Bureau Rain</span>
+                </button>
+
+                <!-- Oblique Mind-Opener Deck Trigger -->
+                <button id="btn-nav-oblique" class="px-3.5 py-1.5 rounded-xl border border-amberGold/40 bg-amberGold/10 hover:bg-amberGold/20 text-xs font-sans text-amberGold font-bold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Mind-Opener Cards</span>
+                </button>
+
+                <!-- Manuscript Binder Drawer Trigger -->
+                <button id="btn-open-binder" class="px-3.5 py-1.5 rounded-xl border border-leather-800 hover:border-amberGold bg-ink-900 text-xs font-sans text-parchment-100 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-book-bookmark text-amberGold"></i>
+                    <span class="hidden sm:inline">My Folio</span>
+                    <span id="saved-drafts-count" class="px-1.5 py-0.2 text-[10px] rounded bg-amberGold text-black font-bold">1</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Studio Workspace Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-8">
+
+        <!-- Top Encouragement Shrine: The Altar of the Muse & Daily Streak Ribbon -->
+        <section class="border border-leather-800/80 bg-gradient-to-r from-ink-900/90 via-leather-900/40 to-ink-900/90 rounded-3xl p-6 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-5">
+            <div class="absolute -top-12 -left-12 w-48 h-48 bg-amberGold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+                <div class="flex items-start gap-4 max-w-2xl">
+                    <div class="w-12 h-12 rounded-2xl border border-amberGold/40 bg-amberGold/10 flex items-center justify-center text-amberGold text-2xl flex-shrink-0 mt-0.5 shadow-inner">
+                        <i class="fa-solid fa-sun fountain-flow"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-sans uppercase tracking-widest text-amberGold font-bold flex items-center gap-1.5 mb-1">
+                            <i class="fa-solid fa-sparkles"></i> The Daily Spark & Quiet Courage
+                        </span>
+                        <h2 id="muse-quote" class="font-book text-lg sm:text-xl font-medium text-parchment-100 italic leading-relaxed">
+                            "You must write every single day of your life. Read intensely, then write. Find your own voice and never let an unwritten sentence haunt your sleep."
+                        </h2>
+                        <span id="muse-author" class="text-xs font-sans text-ink-400 block mt-2 font-medium tracking-wide">
+                            — Ray Bradbury
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Courage & Shuffle Controls -->
+                <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-end">
+                    <button id="btn-reroll-quote" class="px-3.5 py-2.5 rounded-xl border border-leather-800 bg-ink-800 hover:border-amberGold text-ink-200 font-sans font-bold text-xs flex items-center gap-2 transition" title="Next encouraging author insight">
+                        <i class="fa-solid fa-rotate text-amberGold text-xs"></i>
+                        <span>Another Whisper</span>
+                    </button>
+                    <button id="btn-instant-ignition" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amberGold to-amber-700 hover:from-warmGold hover:to-amber-600 text-black font-sans font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-amberGold/20 transition">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Ignite Lateral Spark</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Analog Daily Streak Ledger (Encourages Daily Return) -->
+            <div class="pt-4 border-t border-leather-800/60 flex flex-wrap items-center justify-between gap-4 font-sans text-xs">
+                <div class="flex items-center gap-2">
+                    <span class="text-[10px] uppercase tracking-wider text-ink-400">Daily Writing Habit:</span>
+                    <div class="flex items-center gap-1.5" id="wax-streak-stamps">
+                        <span class="px-2 py-0.5 rounded-full bg-vermillion/20 border border-vermillion/50 text-vermillion text-[10px] font-bold flex items-center gap-1 wax-seal" title="Day 1 Complete">
+                            <i class="fa-solid fa-stamp text-[9px]"></i> Day 1
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full bg-vermillion/20 border border-vermillion/50 text-vermillion text-[10px] font-bold flex items-center gap-1 wax-seal" title="Day 2 Complete">
+                            <i class="fa-solid fa-stamp text-[9px]"></i> Day 2
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full bg-vermillion/20 border border-vermillion/50 text-vermillion text-[10px] font-bold flex items-center gap-1 wax-seal" title="Day 3 Complete">
+                            <i class="fa-solid fa-stamp text-[9px]"></i> Day 3
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full bg-amberGold/20 border border-amberGold text-amberGold text-[10px] font-extrabold flex items-center gap-1 wax-seal animate-pulse" title="Today's Session Active">
+                            <i class="fa-solid fa-feather text-[9px]"></i> Today Active
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full bg-ink-950 border border-leather-800 text-ink-400/60 text-[10px] font-medium" title="Upcoming Day">
+                            Day 5
+                        </span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-ink-300 italic">
+                    <i class="fa-solid fa-hourglass-half text-amberGold text-[10px]"></i>
+                    <span>"A sentence a day rescues a world from silence."</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE ILLUMINATED WRITING DESK (MANUSCRIPT WORKSPACE: POSITIONED IMMEDIATELY UNDER SPARK) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left 8-Cols: The Main Writing Desk -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+                
+                <!-- Desk Control Ribbon -->
+                <div class="border border-leather-800/80 bg-ink-900/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+                    <div class="flex items-center gap-3">
+                        <span class="w-3 h-3 rounded-full bg-amberGold animate-pulse"></span>
+                        <input type="text" id="draft-title-input" value="Untitled Manuscript Fragment" class="bg-transparent border-b border-transparent hover:border-leather-800 focus:border-amberGold outline-none font-title text-sm sm:text-base font-bold text-parchment-100 max-w-[240px] sm:max-w-xs transition">
+                    </div>
+
+                    <!-- Typography & Workspace Controls -->
+                    <div class="flex items-center gap-2 font-sans text-xs">
+                        <!-- Font Switcher -->
+                        <div class="flex items-center bg-ink-950 p-1 rounded-xl border border-leather-800">
+                            <button id="font-serif" class="px-2.5 py-1 rounded-lg bg-amberGold text-black font-bold transition">Serif</button>
+                            <button id="font-typewriter" class="px-2.5 py-1 rounded-lg text-ink-400 hover:text-parchment-100 transition">Mono</button>
+                            <button id="font-sans" class="px-2.5 py-1 rounded-lg text-ink-400 hover:text-parchment-100 transition">Sans</button>
+                        </div>
+
+                        <!-- 15-Minute Focus Sprint Timer Button -->
+                        <button id="btn-sprint-timer" class="px-3.5 py-1.5 rounded-xl border border-amberGold/60 bg-amberGold/15 hover:bg-amberGold/25 text-amberGold font-bold flex items-center gap-1.5 transition shadow-sm" title="Toggle 15-Minute Sprint Mode">
+                            <i id="sprint-icon" class="fa-solid fa-hourglass-start text-xs"></i>
+                            <span id="sprint-timer-label">15m Sprint</span>
+                        </button>
+
+                        <!-- Clear / Save Draft -->
+                        <button id="btn-save-draft" class="px-3.5 py-1.5 rounded-xl bg-amberGold hover:bg-warmGold text-black font-bold flex items-center gap-1.5 transition shadow-sm">
+                            <i class="fa-solid fa-floppy-disk text-xs"></i>
+                            <span>Save to Folio</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- The Manuscript Parchment Sheet -->
+                <div class="border border-leather-800 bg-[#12151e] rounded-3xl p-6 sm:p-10 shadow-2xl relative flex flex-col gap-4">
+                    <div class="flex items-center justify-between text-[11px] font-sans text-ink-400 border-b border-leather-800/60 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-pen-nib text-amberGold"></i> <span id="manuscript-status">Draft Active • Auto-Saving</span></span>
+                            <!-- Live Sprint Status Pill -->
+                            <span id="sprint-status-pill" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-amberGold/15 border border-amberGold/40 text-amberGold font-bold text-[10px]">
+                                <i class="fa-solid fa-hourglass-half fa-spin text-[9px]"></i>
+                                <span id="sprint-pill-clock">15:00</span>
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span><strong id="word-count" class="text-amberGold">0</strong> words</span>
+                            <span><strong id="char-count" class="text-parchment-100">0</strong> characters</span>
+                            <span><strong id="read-time" class="text-ink-300">0</strong> min read</span>
+                        </div>
+                    </div>
+
+                    <!-- The Main Textarea -->
+                    <textarea id="manuscript-editor" rows="16" placeholder="Breathe deeply. Strip away the inner critic. Choose a prompt from below, or begin writing right here... There are no mistakes in a first draft." class="w-full bg-transparent border-0 text-parchment-100 placeholder-ink-400/40 text-base sm:text-lg leading-relaxed font-book focus:outline-none resize-y selection:bg-amberGold selection:text-black"></textarea>
+
+                    <!-- Bottom Quick-Pills for Courage & Flow -->
+                    <div class="pt-4 border-t border-leather-800/60 flex flex-wrap items-center justify-between gap-3 font-sans text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="text-ink-400">Courage Boosters:</span>
+                            <button id="btn-boost-invert" class="px-2.5 py-1 rounded-lg bg-ink-800 border border-leather-800 text-ink-300 hover:text-amberGold hover:border-amberGold transition">
+                                <i class="fa-solid fa-arrows-split-up-and-left text-[10px] mr-1"></i> Invert Scene
+                            </button>
+                            <button id="btn-boost-sensory" class="px-2.5 py-1 rounded-lg bg-ink-800 border border-leather-800 text-ink-300 hover:text-amberGold hover:border-amberGold transition">
+                                <i class="fa-solid fa-eye-slash text-[10px] mr-1"></i> Banish Sight
+                            </button>
+                        </div>
+
+                        <!-- Export Options -->
+                        <div class="flex items-center gap-2">
+                            <button id="btn-copy-manuscript" class="px-3 py-1 rounded-lg border border-leather-800 bg-ink-800 text-ink-300 hover:text-parchment-100 transition" title="Copy to clipboard">
+                                <i class="fa-solid fa-copy mr-1 text-amberGold"></i> Copy
+                            </button>
+                            <button id="btn-download-txt" class="px-3 py-1 rounded-lg border border-leather-800 bg-ink-800 text-ink-300 hover:text-parchment-100 transition" title="Export as plain text">
+                                <i class="fa-solid fa-download mr-1 text-amberGold"></i> Export .txt
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right 4-Cols: Ink Reservoir & Oracle Muse -->
+            <div class="lg:col-span-4 flex flex-col gap-5">
+                
+                <!-- Live Ink Reservoir Gauge (Daily Goal Tracker) -->
+                <div class="border border-leather-800/80 bg-ink-900/80 rounded-3xl p-6 shadow-xl flex flex-col gap-4">
+                    <div class="flex items-center justify-between border-b border-leather-800/60 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-amberGold/15 border border-amberGold/40 flex items-center justify-center text-amberGold text-xs">
+                                <i class="fa-solid fa-flask"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-title text-xs font-bold text-parchment-100">THE INK RESERVOIR</h4>
+                                <span class="text-[10px] font-sans text-ink-400">Daily Milestone: 500 Words</span>
+                            </div>
+                        </div>
+                        <span id="ink-percentage" class="text-xs font-title font-bold text-amberGold">0%</span>
+                    </div>
+
+                    <!-- Visual Ink Reservoir Bottle -->
+                    <div class="relative w-full h-24 bg-ink-950 border border-leather-800 rounded-2xl overflow-hidden flex items-end">
+                        <div id="ink-level-bar" class="w-full bg-gradient-to-t from-amberGold via-amber-600 to-amber-400/80 h-0 ink-reservoir-fill relative">
+                            <div class="absolute inset-x-0 top-0 h-1 bg-warmGold shadow-[0_0_10px_#e5a93c]"></div>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span id="ink-status-caption" class="text-xs font-sans font-medium text-parchment-100/80">Write 50 words to begin filling the well...</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-center font-sans text-[11px] pt-1">
+                        <div class="p-2 rounded-xl bg-ink-950 border border-leather-800/60">
+                            <span class="text-[9px] uppercase text-ink-400 block mb-0.5">Micro-Burst</span>
+                            <span class="text-xs font-bold text-emerald-400">100w</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-ink-950 border border-leather-800/60">
+                            <span class="text-[9px] uppercase text-ink-400 block mb-0.5">Deep Draft</span>
+                            <span class="text-xs font-bold text-amberGold">250w</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-ink-950 border border-leather-800/60">
+                            <span class="text-[9px] uppercase text-ink-400 block mb-0.5">Sanctuary Goal</span>
+                            <span class="text-xs font-bold text-warmGold">500w</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oracle Muse (Creative Block Breaker) -->
+                <div class="border border-leather-800/80 bg-ink-900/80 rounded-3xl p-6 shadow-xl relative overflow-hidden flex flex-col gap-4">
+                    <div class="absolute -right-8 -top-8 w-24 h-24 bg-amberGold/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="flex items-center justify-between border-b border-leather-800/60 pb-3">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-sparkles text-amberGold text-sm"></i>
+                            <h4 class="font-title text-xs font-bold text-parchment-100">THE ORACLE MUSE</h4>
+                        </div>
+                        <span class="text-[9px] font-sans px-2 py-0.5 rounded bg-amberGold/15 border border-amberGold/30 text-amberGold font-semibold">Unseen Advisor</span>
+                    </div>
+
+                    <p class="text-xs font-book text-ink-300 leading-relaxed italic">
+                        Stuck in your scene? Summon the Muse to invent an unexpected twist, a sensory anomaly, or an unconventional dialogue entrance based on your current draft.
+                    </p>
+
+                    <div class="flex flex-col gap-2">
+                        <button id="btn-ai-twist" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amberGold to-amber-700 hover:from-warmGold hover:to-amber-600 text-black font-sans font-bold text-xs flex items-center justify-center gap-2 shadow-md transition">
+                            <i class="fa-solid fa-shuffle"></i>
+                            <span>Invent Sudden Plot Twist</span>
+                        </button>
+                        <button id="btn-ai-sensory" class="w-full py-2.5 px-3 rounded-xl border border-leather-800 bg-ink-950 hover:border-amberGold text-parchment-100 font-sans font-semibold text-xs flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-wind text-amberGold"></i>
+                            <span>Inject Sensory Texture</span>
+                        </button>
+                    </div>
+
+                    <div id="ai-response-box" class="p-3.5 rounded-xl bg-ink-950 border border-leather-800 text-xs font-book text-parchment-100 italic hidden max-h-36 overflow-y-auto">
+                        <!-- Muse output -->
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- The 4-Part Combinatorial Constraint Forge (The Literary Crucible) -->
+        <section class="border border-leather-800/80 bg-ink-900/70 rounded-3xl p-6 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-leather-800/60 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-amberGold/15 border border-amberGold/40 flex items-center justify-center text-amberGold text-xs">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-title text-sm sm:text-base font-bold text-parchment-100 tracking-wide">THE CONSTRAINT FORGE & COMBINATORIAL CRUCIBLE</h3>
+                        <p class="text-[11px] font-sans text-ink-400">Lock, spin, and synthesize randomized narrative foundations</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 font-sans text-xs">
+                    <!-- Genre Selector -->
+                    <select id="genre-select" class="bg-ink-800 border border-leather-800/80 rounded-xl px-3 py-1.5 text-xs text-parchment-100 font-medium focus:border-amberGold outline-none">
+                        <option value="all">All Literary Genres</option>
+                        <option value="speculative">Speculative & Sci-Fi</option>
+                        <option value="magical">Magical Realism</option>
+                        <option value="noir">Psychological Noir & Gothic</option>
+                        <option value="sensory">Sensory Flash Fiction</option>
+                        <option value="character">Character Paradoxes</option>
+                        <option value="mythic">Mythic Verse & Fable</option>
+                    </select>
+
+                    <button id="btn-spin-all" class="px-4 py-2 rounded-xl bg-amberGold hover:bg-warmGold text-black font-extrabold flex items-center gap-1.5 shadow-md shadow-amberGold/20 transition">
+                        <i class="fa-solid fa-arrows-rotate text-xs"></i> Spin All 4 Reels
+                    </button>
+                </div>
+            </div>
+
+            <!-- The 4 Slot Wheels Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <!-- Wheel 1: Setting -->
+                <div class="p-4 rounded-2xl bg-ink-800/50 border border-leather-800/80 flex flex-col justify-between group hover:border-amberGold/60 transition">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-sans text-ink-400 uppercase tracking-widest mb-1.5">
+                            <span class="text-amberGold font-bold flex items-center gap-1"><i class="fa-solid fa-earth-americas"></i> 01. Setting</span>
+                            <button class="lock-wheel-btn text-ink-400 hover:text-amberGold transition" data-wheel="setting" title="Lock this setting">
+                                <i class="fa-solid fa-lock-open"></i>
+                            </button>
+                        </div>
+                        <h4 id="slot-setting-title" class="font-title text-xs font-bold text-parchment-100 mb-1">A Sunken Clocktower Library</h4>
+                        <p id="slot-setting-desc" class="font-book text-xs text-ink-300 italic leading-relaxed">
+                            Submerged to its fourth floor in jade canal water where illuminated manuscripts are dried on clotheslines.
+                        </p>
+                    </div>
+                    <button class="spin-single-btn text-[10px] font-sans text-amberGold hover:underline mt-3 self-start flex items-center gap-1" data-wheel="setting">
+                        <i class="fa-solid fa-rotate-right text-[9px]"></i> Spin Setting
+                    </button>
+                </div>
+
+                <!-- Wheel 2: Character Flaw -->
+                <div class="p-4 rounded-2xl bg-ink-800/50 border border-leather-800/80 flex flex-col justify-between group hover:border-emerald-500/60 transition">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-sans text-ink-400 uppercase tracking-widest mb-1.5">
+                            <span class="text-emerald-400 font-bold flex items-center gap-1"><i class="fa-solid fa-user-ninja"></i> 02. Protagonist Flaw</span>
+                            <button class="lock-wheel-btn text-ink-400 hover:text-emerald-400 transition" data-wheel="flaw" title="Lock this flaw">
+                                <i class="fa-solid fa-lock-open"></i>
+                            </button>
+                        </div>
+                        <h4 id="slot-flaw-title" class="font-title text-xs font-bold text-parchment-100 mb-1">Compulsive Confessor</h4>
+                        <p id="slot-flaw-desc" class="font-book text-xs text-ink-300 italic leading-relaxed">
+                            Cannot keep a private grievance to themselves for more than twenty-four hours without physical tremor.
+                        </p>
+                    </div>
+                    <button class="spin-single-btn text-[10px] font-sans text-emerald-400 hover:underline mt-3 self-start flex items-center gap-1" data-wheel="flaw">
+                        <i class="fa-solid fa-rotate-right text-[9px]"></i> Spin Flaw
+                    </button>
+                </div>
+
+                <!-- Wheel 3: Story Catalyst -->
+                <div class="p-4 rounded-2xl bg-ink-800/50 border border-leather-800/80 flex flex-col justify-between group hover:border-rose-500/60 transition">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-sans text-ink-400 uppercase tracking-widest mb-1.5">
+                            <span class="text-rose-400 font-bold flex items-center gap-1"><i class="fa-solid fa-fire-flame-curved"></i> 03. Story Catalyst</span>
+                            <button class="lock-wheel-btn text-ink-400 hover:text-rose-400 transition" data-wheel="catalyst" title="Lock this catalyst">
+                                <i class="fa-solid fa-lock-open"></i>
+                            </button>
+                        </div>
+                        <h4 id="slot-catalyst-title" class="font-title text-xs font-bold text-parchment-100 mb-1">An Inherited Ledger</h4>
+                        <p id="slot-catalyst-desc" class="font-book text-xs text-ink-300 italic leading-relaxed">
+                            A sealed black notebook arrives bearing debts owed not in currency, but in forgiven apologies.
+                        </p>
+                    </div>
+                    <button class="spin-single-btn text-[10px] font-sans text-rose-400 hover:underline mt-3 self-start flex items-center gap-1" data-wheel="catalyst">
+                        <i class="fa-solid fa-rotate-right text-[9px]"></i> Spin Catalyst
+                    </button>
+                </div>
+
+                <!-- Wheel 4: Literary Constraint -->
+                <div class="p-4 rounded-2xl bg-ink-800/50 border border-leather-800/80 flex flex-col justify-between group hover:border-violet-500/60 transition">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-sans text-ink-400 uppercase tracking-widest mb-1.5">
+                            <span class="text-violet-400 font-bold flex items-center gap-1"><i class="fa-solid fa-pen-ruler"></i> 04. Style Rule</span>
+                            <button class="lock-wheel-btn text-ink-400 hover:text-violet-400 transition" data-wheel="constraint" title="Lock this rule">
+                                <i class="fa-solid fa-lock-open"></i>
+                            </button>
+                        </div>
+                        <h4 id="slot-constraint-title" class="font-title text-xs font-bold text-parchment-100 mb-1">The Non-Visual Olfactory Rule</h4>
+                        <p id="slot-constraint-desc" class="font-book text-xs text-ink-300 italic leading-relaxed">
+                            Anchor the scene's emotional turn using only scents (creosote, ozone, dry tea) and thermal temperature.
+                        </p>
+                    </div>
+                    <button class="spin-single-btn text-[10px] font-sans text-violet-400 hover:underline mt-3 self-start flex items-center gap-1" data-wheel="constraint">
+                        <i class="fa-solid fa-rotate-right text-[9px]"></i> Spin Rule
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Forge Bottom Bar: Plant Combination into Workspace -->
+            <div class="pt-3 border-t border-leather-800/60 flex flex-wrap items-center justify-between gap-3 font-sans text-xs">
+                <span class="text-ink-400 italic">Synthesize all four elements into your current page opening</span>
+                <button id="btn-forge-plant" class="px-4 py-2 rounded-xl border border-amberGold bg-amberGold/15 hover:bg-amberGold text-amberGold hover:text-black font-bold flex items-center gap-2 transition shadow-md">
+                    <i class="fa-solid fa-stamp"></i> Plant Combined Crucible into Manuscript
+                </button>
+            </div>
+        </section>
+
+        <!-- Curated Literary Sparks Catalog (The Prompt Crucible Shelf) -->
+        <section class="border border-leather-800/80 bg-ink-900/60 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-leather-800/60 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-vermillion/15 border border-vermillion/40 flex items-center justify-center text-vermillion text-xs">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-title text-sm sm:text-base font-bold text-parchment-100 tracking-wide">CURATED PROMPT CATALOG & SPARKS</h3>
+                        <p class="text-[11px] font-sans text-ink-400">Deep narrative sparks crafted to bypass rational blocks and ignite vivid prose</p>
+                    </div>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full font-sans text-xs">
+                    <button class="genre-pill px-3 py-1.5 rounded-xl bg-amberGold text-black font-bold whitespace-nowrap transition" data-genre="all">All Sparks</button>
+                    <button class="genre-pill px-3 py-1.5 rounded-xl border border-leather-800 bg-ink-800 text-ink-300 hover:text-parchment-100 whitespace-nowrap transition" data-genre="speculative">Speculative & Sci-Fi</button>
+                    <button class="genre-pill px-3 py-1.5 rounded-xl border border-leather-800 bg-ink-800 text-ink-300 hover:text-parchment-100 whitespace-nowrap transition" data-genre="magical">Magical Realism</button>
+                    <button class="genre-pill px-3 py-1.5 rounded-xl border border-leather-800 bg-ink-800 text-ink-300 hover:text-parchment-100 whitespace-nowrap transition" data-genre="noir">Gothic & Noir</button>
+                    <button class="genre-pill px-3 py-1.5 rounded-xl border border-leather-800 bg-ink-800 text-ink-300 hover:text-parchment-100 whitespace-nowrap transition" data-genre="sensory">Sensory Flash</button>
+                    <button class="genre-pill px-3 py-1.5 rounded-xl border border-leather-800 bg-ink-800 text-ink-300 hover:text-parchment-100 whitespace-nowrap transition" data-genre="character">Character Paradoxes</button>
+                </div>
+            </div>
+
+            <!-- The Prompt Cards Grid -->
+            <div id="prompts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Dynamically populated from prompts database -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Oblique Mind-Opener Tarot Card Modal -->
+    <div id="oblique-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="border border-leather-800 bg-ink-900 rounded-3xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-5 relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-32 h-32 bg-amberGold/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex items-center justify-between border-b border-leather-800/80 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-eye text-amberGold text-base"></i>
+                    <h3 class="font-title text-sm font-bold text-parchment-100">OBLIQUE STRATEGY • MIND OPENER</h3>
+                </div>
+                <button id="close-oblique-modal" class="w-8 h-8 rounded-xl border border-leather-800 hover:border-amberGold text-ink-400 hover:text-parchment-100 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <div class="p-6 bg-gradient-to-b from-ink-800/90 to-leather-900/60 rounded-2xl border border-amberGold/30 flex flex-col items-center text-center gap-4 relative">
+                <span id="oblique-num" class="text-[10px] font-sans uppercase tracking-widest text-amberGold font-bold px-2 py-0.5 rounded-full bg-amberGold/10 border border-amberGold/30">
+                    ORACLE CARD #01
+                </span>
+                <h4 id="oblique-card-title" class="font-title text-base sm:text-lg font-bold text-parchment-100">
+                    Invert the Scene's Center of Gravity
+                </h4>
+                <p id="oblique-card-instruction" class="font-book text-sm text-ink-200 leading-relaxed italic">
+                    Whatever action was planned next, stop it instantly. Write three sentences exploring what the inanimate object on the desk is observing.
+                </p>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-2 font-sans text-xs">
+                <button id="btn-draw-another-oblique" class="flex-1 py-2 rounded-xl border border-leather-800 bg-ink-800 text-parchment-100 hover:border-amberGold flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-shuffle text-amberGold"></i> Draw Another Card
+                </button>
+                <button id="btn-stamp-oblique" class="py-2 px-4 rounded-xl bg-amberGold hover:bg-warmGold text-black font-bold flex items-center justify-center gap-1.5 transition shadow-md shadow-amberGold/20">
+                    <i class="fa-solid fa-pen-fancy"></i> Insert as Rule
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manuscript Binder Drawer Modal -->
+    <div id="binder-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="border border-leather-800 bg-ink-900 rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-leather-800 flex items-center justify-between bg-ink-950">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-book-bookmark text-amberGold text-base"></i>
+                    <h3 class="font-title text-sm font-bold text-parchment-100">MANUSCRIPT BINDER & SAVED DRAFTS</h3>
+                </div>
+                <button id="close-binder-modal" class="w-8 h-8 rounded-xl border border-leather-800 hover:border-amberGold text-ink-400 hover:text-parchment-100 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <div id="binder-drafts-list" class="p-5 overflow-y-auto space-y-3 flex-1 font-sans text-xs">
+                <!-- Dynamically populated drafts -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Message Box -->
+    <div id="toast-message" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl border border-amberGold bg-ink-900 text-parchment-100 text-xs font-sans shadow-2xl flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-300">
+        <i class="fa-solid fa-feather-pointed text-amberGold"></i>
+        <span id="toast-text">Notification message</span>
+    </div>
+
+    <!-- Application Logic & Curated Prompt Databases -->
+    <script>
+        // Curated Library of Literary Sparks categorized by Genre
+        const curatedPromptsDatabase = [
+            {
+                id: "sp-01",
+                genre: "speculative",
+                genreLabel: "Speculative & Sci-Fi",
+                title: "The Chronometer of Regrets",
+                premise: "In a coastal port city, memories can be traded at pawnshops for heat during polar winters. You are an appraiser evaluating a memory of someone's wedding night, only to realize the face of the groom belongs to you—though you have never met the seller.",
+                constraint: "Never name the emotion directly; convey grief and yearning solely through physical objects and thermodynamic changes in the room.",
+                catalyst: "The memory canister begins to crack from thermal shock, giving you forty seconds before the memory dissolves into vapor forever."
+            },
+            {
+                id: "sp-02",
+                genre: "speculative",
+                genreLabel: "Speculative & Sci-Fi",
+                title: "The Bioluminescent Archive",
+                premise: "Deep within a subterranean station beneath the Jovian moons, human language is preserved inside living moss cultures. A archivist discovers a patch of moss spelling out sentences in a dialect that won't be spoken for another three centuries.",
+                constraint: "Limit descriptions of technology to organic metaphors (spores, veins, heartbeats, pulp).",
+                catalyst: "An emergency bulkhead seals shut behind you, leaving oxygen for only sixty more sentences."
+            },
+            {
+                id: "sp-03",
+                genre: "magical",
+                genreLabel: "Magical Realism",
+                title: "The Post Office of Unlived Lives",
+                premise: "Letters mistakenly dropped behind the radiator of an old mountain post office begin delivering messages from the lives the recipients would have lived had they made their second choice at major life crossroads.",
+                constraint: "Write without using any words that denote color. Describe the scene purely through weight, friction, and ambient scent.",
+                catalyst: "A letter arrives addressed to you from the version of yourself who decided not to write today."
+            },
+            {
+                id: "sp-04",
+                genre: "magical",
+                genreLabel: "Magical Realism",
+                title: "The Village Where Shadows Detach",
+                premise: "During the four weeks of solar solstice, every villager's shadow detaches at twilight to gather in the town square and gossip about the secrets their bodies keep during the day.",
+                constraint: "Alternate between a 5-word sentence and a sprawling 25-word rhythmic breath.",
+                catalyst: "Your shadow returns carrying a physical key that fits no lock in your house."
+            },
+            {
+                id: "sp-05",
+                genre: "noir",
+                genreLabel: "Gothic & Noir",
+                title: "The Confessor of St. Jude's",
+                premise: "A detective moonlights as an anonymous typist in a Catholic church basement, transcribing dictated deathbed confessions. One evening, a voice on the tape begins reciting the exact sequence of events from a murder that took place three hours later.",
+                constraint: "No dialogue is permitted. Every communication must occur through gestures, pauses, and the clack of typewriter keys.",
+                catalyst: "The rain outside suddenly ceases completely, plunging the street into absolute, unnatural silence."
+            },
+            {
+                id: "sp-06",
+                genre: "noir",
+                genreLabel: "Gothic & Noir",
+                title: "The Reflection That Wouldn't Wait",
+                premise: "A clockmaker glances in the bathroom mirror and notices their reflection is finishing movements a half-second before their own muscles execute them.",
+                constraint: "Banish words like 'seemed', 'felt', 'thought', and 'appeared'. State every eerie occurrence as undeniable physical fact.",
+                catalyst: "The reflection mouths words you have never heard spoken aloud."
+            },
+            {
+                id: "sp-07",
+                genre: "sensory",
+                genreLabel: "Sensory Flash",
+                title: "The Scent of Creosote Before the Fall",
+                premise: "Two estranged siblings meet on an abandoned railway bridge at dawn to divide their late father's toolbox. Neither has spoken the true cause of the estrangement for twelve years.",
+                constraint: "Anchor the emotional pivot around three distinct tactile sensations: rusted iron, peeling paint, and cold wind against an unbuttoned collar.",
+                catalyst: "One of the drawers in the metal toolbox is welded shut from the inside."
+            },
+            {
+                id: "sp-08",
+                genre: "sensory",
+                genreLabel: "Sensory Flash",
+                title: "The Taste of Saltwater in the Parlor",
+                premise: "A tea ceremony in a high-rise apartment four hundred miles inland is interrupted when the boiling water begins to smell strongly of low tide and crushed seashells.",
+                constraint: "Open with a micro-zoom on the hairline fracture of a porcelain teacup before revealing the room.",
+                catalyst: "The grandmother smiles and whispers: 'The tide is finally coming in.'"
+            },
+            {
+                id: "sp-09",
+                genre: "character",
+                genreLabel: "Character Paradoxes",
+                title: "The Pacifist's Scalpel",
+                premise: "A surgeon who took a sacred vow of total non-violence prepares to operate on the dictator responsible for the bombing of their childhood town. The monitor begins to show a fatal cardiac flutter.",
+                constraint: "Express the moral struggle entirely through the physical resistance of flesh and instruments, with no internal monologue.",
+                catalyst: "The dictator's fingers twitch and grip the surgeon's wrist with surprising strength."
+            },
+            {
+                id: "sp-10",
+                genre: "character",
+                genreLabel: "Character Paradoxes",
+                title: "The Chronic Counter-Witness",
+                premise: "A court reporter has spent twenty years subtly modifying testimony in murder trials because they trust folk omens more than police reports. Today, their own handwriting appears on the evidence list.",
+                constraint: "Every paragraph must begin with an active declarative verb.",
+                catalyst: "The judge calls for the exact transcript of page seventeen."
+            }
+        ];
+
+        // 4-Part Combinatorial Crucible Database
+        const crucibleSlotDatabase = {
+            settings: [
+                { title: "A Sunken Clocktower Library", desc: "Submerged to its fourth floor in jade canal water where illuminated manuscripts are dried on clotheslines." },
+                { title: "The Alpine Radio Relay Post", desc: "Perched on a razor ridge where the antenna hums with broadcast frequencies that ceased thirty years ago." },
+                { title: "The Solstice Greenhouse", desc: "A Victorian glass pavilion heated by sulfur springs where orchids bloom only during blizzards." },
+                { title: "The Borderland Tollbridge", desc: "A limestone archway across a fog-choked canyon where travelers pay in forgotten family names." },
+                { title: "The Dirigible Ballroom", desc: "A steam-warmed silk gondola carrying the last surviving cartographers above a scorched continent." }
+            ],
+            flaws: [
+                { title: "Compulsive Confessor", desc: "Cannot keep a private grievance to themselves for more than twenty-four hours without physical tremor." },
+                { title: "Chronometer Obsessive", desc: "Measures every human encounter against a pocket watch, unable to endure silence longer than five seconds." },
+                { title: "Chronic Counter-Witness", desc: "Secretly alters physical evidence because they trust folklore more than sensory reality." },
+                { title: "Pathological Nostalgic", desc: "Speaks of living companions in past tense, constantly comparing them to the dead." },
+                { title: "The Unforgiving Archivist", desc: "Maintains written logs of every minor conversational discourtesy committed by neighbors since 1982." }
+            ],
+            catalysts: [
+                { title: "An Inherited Ledger", desc: "A sealed black notebook arrives bearing debts owed not in currency, but in forgiven apologies." },
+                { title: "The Misdelivered Telegram", desc: "A messenger hands over a telegram addressed to someone who died yesterday, reading: 'Do not open the cellar until dawn.'" },
+                { title: "An Unaccounted Antique Key", desc: "In the lining of an old winter coat, fingers brush against an ornate iron key that fits no lock in the house." },
+                { title: "The Sudden Blackout", desc: "All gas lamps in the street shudder and extinguish at the exact syllable a confession was about to escape." },
+                { title: "The Footstep Overhead", desc: "In a locked attic empty for forty years, the ceiling boards creak with a deliberate, rhythmic gait." }
+            ],
+            constraints: [
+                { title: "The Non-Visual Olfactory Rule", desc: "Anchor the scene's emotional turn using only scents (creosote, ozone, dry tea) and thermal temperature." },
+                { title: "The Staccato Breathing Cadence", desc: "Alternate every sentence between a short 4-word statement and a sprawling 25-word rhythmic breath." },
+                { title: "The Subtext Prohibition", desc: "Neither character can mention the tragedy directly; express it entirely through arguing over how to prepare bread." },
+                { title: "The Micro-Zoom Framing", desc: "Begin with 40 words describing a hairline crack in a ceramic teacup before widening the lens to the room." },
+                { title: "No Negative Contractions", desc: "Banish words like 'not', 'never', 'cannot', and 'unseen'. Force every statement into active affirmative assertion." }
+            ]
+        };
+
+        // Oblique Mind-Opener Tarot Deck
+        const obliqueTarotDeck = [
+            { num: "01", title: "Invert the Scene's Center of Gravity", text: "Whatever action was planned next, stop it instantly. Write three sentences exploring what the inanimate object on the desk is observing." },
+            { num: "02", title: "Honor Thy Error as a Hidden Intention", text: "The sentence you just deleted or disliked contains the true core of this scene. Bring it back and make it the focal point." },
+            { num: "03", title: "Voice the Unspeakable Sentence", text: "What is the single admission that neither character can bear to hear said aloud? Write the stutter right before it falls." },
+            { num: "04", title: "Withhold the Crucial Adjective", text: "Strip away all descriptions of color. Describe the scene purely through weight, friction, and thermal warmth." },
+            { num: "05", title: "Change the Room's Weather", text: "Make the temperature drop ten degrees or introduce the scent of salt spray coming through the keyhole." },
+            { num: "06", title: "Introduce the Uninvited Arrival", text: "Someone knocks at the door, drops a cup, or crosses the window glass right now. The existing power balance is permanently shattered." },
+            { num: "07", title: "Banish the Internal Monologue", text: "Force the narrator to reveal grief entirely through the awkward way they tie their shoe or clear their throat." },
+            { num: "08", title: "Cut the Anchor Word", text: "Find the single most common noun in your paragraph and delete it. Rewrite the passage without using it once." }
+        ];
+
+        // Inspiring Literary Author Quotes
+        const authorQuotes = [
+            { quote: "You must write every single day of your life. Read intensely, then write. Find your own voice and never let an unwritten sentence haunt your sleep.", author: "Ray Bradbury" },
+            { quote: "There is no greater agony than bearing an untold story inside you.", author: "Maya Angelou" },
+            { quote: "You can make anything by writing. The first draft is just you telling yourself the story.", author: "Terry Pratchett" },
+            { quote: "Not a day without a line. Every sentence written is a territory rescued from silence.", author: "Virginia Woolf" },
+            { quote: "Write while the heat is in you. The writer who postpones the recording of his thoughts uses an iron which has cooled.", author: "Henry David Thoreau" },
+            { quote: "We write to taste life twice, in the moment and in retrospect.", author: "Anaïs Nin" }
+        ];
+
+        // --- PROCEDURAL WEB AUDIO ATELIER ---
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let rainNode = null;
+        let fireNode = null;
+
+        function toggleAmbientAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            const btn = document.getElementById('btn-toggle-audio');
+            const icon = document.getElementById('audio-icon');
+            const label = document.getElementById('audio-label');
+
+            if (!isAudioPlaying) {
+                audioCtx.resume();
+                startProceduralRainAndFire();
+                isAudioPlaying = true;
+                icon.className = "fa-solid fa-volume-high text-amberGold";
+                label.innerText = "Sanctuary Rain: Active";
+                showToast("Sanctuary ambient soundscape active.");
+            } else {
+                stopProceduralAudio();
+                isAudioPlaying = false;
+                icon.className = "fa-solid fa-volume-xmark text-amberGold";
+                label.innerText = "Sanctuary Audio";
+                showToast("Ambient soundscape muted.");
+            }
+        }
+
+        function startProceduralRainAndFire() {
+            if (!audioCtx) return;
+            // Generate gentle brown noise for rain
+            const bufferSize = audioCtx.sampleRate * 2;
+            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            let lastOut = 0.0;
+            for (let i = 0; i < bufferSize; i++) {
+                const white = Math.random() * 2 - 1;
+                output[i] = (lastOut + (0.02 * white)) / 1.02;
+                lastOut = output[i];
+                output[i] *= 3.5;
+            }
+
+            const whiteNoise = audioCtx.createBufferSource();
+            whiteNoise.buffer = noiseBuffer;
+            whiteNoise.loop = true;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(800, audioCtx.currentTime);
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+
+            whiteNoise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            whiteNoise.start();
+
+            rainNode = { source: whiteNoise, gain: gain };
+        }
+
+        function stopProceduralAudio() {
+            if (rainNode && rainNode.source) {
+                try { rainNode.source.stop(); } catch(e) {}
+            }
+        }
+
+        function playTypewriterClick() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(450 + Math.random() * 80, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.03);
+
+            gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.035);
+        }
+
+        // --- STATE & APPLICATION LOGIC ---
+        let currentQuoteIndex = 0;
+        let activeGenreFilter = 'all';
+        let savedDrafts = JSON.parse(localStorage.getItem('mythos_manuscript_drafts') || JSON.stringify([
+            { id: 'draft-1', title: 'The Chronometer of Regrets (Opening)', text: 'The brass counter was cold enough to stick to the palm of my hand. Outside, the canal ice groaned against the pylons, but inside, Mr. Vane examined my wedding memory with a watchmaker\'s loupe.\n\n"Seven minutes of sunlight," he whispered. "That will buy you three cords of birch."\n\nI didn\'t tell him that the face of the groom was my own, though I had never taken a bride.', date: 'Oct 6, 2026', words: 68 }
+        ]));
+
+        let wheelLocks = { setting: false, flaw: false, catalyst: false, constraint: false };
+        let slotIndices = { setting: 0, flaw: 0, catalyst: 0, constraint: 0 };
+        let sprintSeconds = 15 * 60;
+        let sprintInterval = null;
+        let isSprintActive = false;
+
+        function showToast(text) {
+            const toast = document.getElementById('toast-message');
+            document.getElementById('toast-text').innerText = text;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Render Curated Prompts Shelf
+        function renderCuratedPrompts() {
+            const container = document.getElementById('prompts-grid');
+            container.innerHTML = '';
+
+            const filtered = curatedPromptsDatabase.filter(p => activeGenreFilter === 'all' || p.genre === activeGenreFilter);
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "border border-leather-800/80 bg-ink-950/80 hover:border-amberGold/60 rounded-2xl p-5 flex flex-col justify-between transition group shadow-lg";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-sans text-ink-400 uppercase tracking-widest mb-2 border-b border-leather-800/60 pb-2">
+                            <span class="text-amberGold font-bold">${p.genreLabel}</span>
+                            <span class="text-ink-400"><i class="fa-solid fa-sparkles text-[9px] mr-1"></i> Spark</span>
+                        </div>
+                        <h4 class="font-title text-sm sm:text-base font-bold text-parchment-100 group-hover:text-amberGold transition leading-snug mb-2">${p.title}</h4>
+                        <p class="font-book text-xs text-ink-200 leading-relaxed italic mb-3">${p.premise}</p>
+                        
+                        <div class="p-2.5 rounded-xl bg-ink-900 border border-leather-800/60 text-[11px] font-sans text-amberGold/90 mb-3">
+                            <strong class="text-[9px] uppercase tracking-wider block text-ink-400 mb-0.5">Style Constraint:</strong>
+                            ${p.constraint}
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-leather-800/60 flex items-center justify-between font-sans text-xs">
+                        <button class="btn-plant-prompt text-amberGold hover:underline font-bold flex items-center gap-1.5" data-id="${p.id}">
+                            <i class="fa-solid fa-feather text-[10px]"></i> Plant in Manuscript
+                        </button>
+                        <button class="btn-copy-prompt text-ink-400 hover:text-parchment-100 transition" data-id="${p.id}" title="Copy prompt to clipboard">
+                            <i class="fa-solid fa-copy"></i>
+                        </button>
+                    </div>
+                `;
+
+                card.querySelector('.btn-plant-prompt').onclick = () => {
+                    const editor = document.getElementById('manuscript-editor');
+                    editor.value = `[PROMPT: ${p.title} — ${p.premise}\nRULE: ${p.constraint}]\n\n` + editor.value;
+                    updateEditorMetrics();
+                    showToast(`Planted "${p.title}" into your manuscript!`);
+                };
+
+                card.querySelector('.btn-copy-prompt').onclick = () => {
+                    const text = `PROMPT: ${p.title}\n${p.premise}\nRULE: ${p.constraint}`;
+                    const temp = document.createElement('textarea');
+                    temp.value = text;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    showToast("Prompt copied to clipboard!");
+                };
+
+                container.appendChild(card);
+            });
+        }
+
+        // Spin Wheels Logic
+        function spinWheel(type) {
+            if (wheelLocks[type]) return;
+            const db = crucibleSlotDatabase[type + (type === 'setting' ? 's' : type === 'flaw' ? 's' : type === 'catalyst' ? 's' : 's')];
+            slotIndices[type] = (slotIndices[type] + 1) % db.length;
+            const item = db[slotIndices[type]];
+            document.getElementById(`slot-${type}-title`).innerText = item.title;
+            document.getElementById(`slot-${type}-desc`).innerText = item.desc;
+        }
+
+        function spinAllWheels() {
+            ['setting', 'flaw', 'catalyst', 'constraint'].forEach(type => spinWheel(type));
+            showToast("Crucible reels spun! New narrative combination synthesized.");
+        }
+
+        function toggleWheelLock(type, btn) {
+            wheelLocks[type] = !wheelLocks[type];
+            btn.innerHTML = wheelLocks[type] ? `<i class="fa-solid fa-lock text-amberGold"></i>` : `<i class="fa-solid fa-lock-open"></i>`;
+            showToast(`${type.toUpperCase()} reel ${wheelLocks[type] ? 'locked' : 'unlocked'}`);
+        }
+
+        // Draw Oblique Card
+        function drawObliqueCard() {
+            const random = obliqueTarotDeck[Math.floor(Math.random() * obliqueTarotDeck.length)];
+            document.getElementById('oblique-num').innerText = `ORACLE CARD #${random.num}`;
+            document.getElementById('oblique-card-title').innerText = random.title;
+            document.getElementById('oblique-card-instruction').innerText = random.text;
+            document.getElementById('oblique-modal').classList.remove('hidden');
+        }
+
+        // Rotate Quotes
+        function cycleQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % authorQuotes.length;
+            const item = authorQuotes[currentQuoteIndex];
+            document.getElementById('muse-quote').innerText = `"${item.quote}"`;
+            document.getElementById('muse-author').innerText = `— ${item.author}`;
+        }
+
+        // Editor Metrics & Ink Reservoir
+        function updateEditorMetrics() {
+            const text = document.getElementById('manuscript-editor').value;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const chars = text.length;
+            const readMinutes = Math.ceil(words / 200);
+
+            document.getElementById('word-count').innerText = words;
+            document.getElementById('char-count').innerText = chars;
+            document.getElementById('read-time').innerText = readMinutes;
+
+            // Fill Ink Reservoir towards 500-word daily goal
+            const percentage = Math.min(100, Math.round((words / 500) * 100));
+            document.getElementById('ink-percentage').innerText = `${percentage}%`;
+            document.getElementById('ink-level-bar').style.height = `${percentage}%`;
+
+            const statusCaption = document.getElementById('ink-status-caption');
+            if (words >= 500) {
+                statusCaption.innerText = "Milestone Reached: 500 Words Mastered!";
+            } else if (words >= 250) {
+                statusCaption.innerText = `${words} / 500 Words — Superb Momentum!`;
+            } else if (words >= 100) {
+                statusCaption.innerText = `${words} / 500 Words — The Well is Flowing!`;
+            } else {
+                statusCaption.innerText = "Write 50 words to begin filling the well...";
+            }
+        }
+
+        // Sprint Timer
+        function playSprintChime() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // C Major arpeggio chime
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.12);
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime + idx * 0.12);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.12 + 0.6);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + idx * 0.12);
+                osc.stop(audioCtx.currentTime + idx * 0.12 + 0.65);
+            });
+        }
+
+        function toggleSprint() {
+            const label = document.getElementById('sprint-timer-label');
+            const topLabel = document.getElementById('top-sprint-label');
+            const icon = document.getElementById('sprint-icon');
+            const topIcon = document.getElementById('top-sprint-icon');
+            const pill = document.getElementById('sprint-status-pill');
+            const pillClock = document.getElementById('sprint-pill-clock');
+            const btnDesk = document.getElementById('btn-sprint-timer');
+            const btnTop = document.getElementById('btn-top-sprint');
+
+            if (!isSprintActive) {
+                isSprintActive = true;
+                sprintSeconds = 15 * 60;
+                pill.classList.remove('hidden');
+                pill.classList.add('flex');
+
+                btnDesk.className = "px-3.5 py-1.5 rounded-xl border border-amberGold bg-amberGold text-black font-extrabold flex items-center gap-1.5 transition shadow-lg shadow-amberGold/20 animate-pulse";
+                btnTop.className = "px-3 py-1.5 rounded-xl border border-amberGold bg-amberGold text-black font-extrabold flex items-center gap-1.5 transition shadow-md shadow-amberGold/20";
+                icon.className = "fa-solid fa-hourglass-half fa-spin text-xs";
+                topIcon.className = "fa-solid fa-hourglass-half fa-spin text-xs";
+
+                sprintInterval = setInterval(() => {
+                    sprintSeconds--;
+                    const m = Math.floor(sprintSeconds / 60);
+                    const s = sprintSeconds % 60;
+                    const formatted = `${m}:${s < 10 ? '0' : ''}${s}`;
+                    label.innerText = formatted;
+                    topLabel.innerText = formatted;
+                    pillClock.innerText = formatted;
+
+                    if (sprintSeconds <= 0) {
+                        clearInterval(sprintInterval);
+                        isSprintActive = false;
+                        label.innerText = "15m Sprint";
+                        topLabel.innerText = "15m Sprint";
+                        pill.classList.add('hidden');
+                        pill.classList.remove('flex');
+                        btnDesk.className = "px-3.5 py-1.5 rounded-xl border border-amberGold/60 bg-amberGold/15 hover:bg-amberGold/25 text-amberGold font-bold flex items-center gap-1.5 transition shadow-sm";
+                        btnTop.className = "px-3 py-1.5 rounded-xl border border-amberGold/50 bg-amberGold/10 hover:bg-amberGold/20 text-xs font-sans text-amberGold font-bold flex items-center gap-1.5 transition shadow-sm";
+                        icon.className = "fa-solid fa-hourglass-start text-xs";
+                        topIcon.className = "fa-solid fa-hourglass-start text-xs";
+                        playSprintChime();
+                        showToast("15-Minute Sprint complete! Splendid writing flow.");
+                    }
+                }, 1000);
+                showToast("15-minute writing sprint initiated. Write with abandon!");
+            } else {
+                clearInterval(sprintInterval);
+                isSprintActive = false;
+                label.innerText = "15m Sprint";
+                topLabel.innerText = "15m Sprint";
+                pill.classList.add('hidden');
+                pill.classList.remove('flex');
+                btnDesk.className = "px-3.5 py-1.5 rounded-xl border border-amberGold/60 bg-amberGold/15 hover:bg-amberGold/25 text-amberGold font-bold flex items-center gap-1.5 transition shadow-sm";
+                btnTop.className = "px-3 py-1.5 rounded-xl border border-amberGold/50 bg-amberGold/10 hover:bg-amberGold/20 text-xs font-sans text-amberGold font-bold flex items-center gap-1.5 transition shadow-sm";
+                icon.className = "fa-solid fa-hourglass-start text-xs";
+                topIcon.className = "fa-solid fa-hourglass-start text-xs";
+                showToast("Sprint paused.");
+            }
+        }
+
+        // Saved Drafts Binder
+        function saveCurrentDraft() {
+            const title = document.getElementById('draft-title-input').value.trim() || 'Untitled Fragment';
+            const text = document.getElementById('manuscript-editor').value;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+
+            const draft = {
+                id: 'draft-' + Date.now(),
+                title: title,
+                text: text,
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                words: words
+            };
+
+            savedDrafts.unshift(draft);
+            localStorage.setItem('mythos_manuscript_drafts', JSON.stringify(savedDrafts));
+            document.getElementById('saved-drafts-count').innerText = savedDrafts.length;
+            showToast("Draft safely archived to your Manuscript Binder!");
+        }
+
+        function renderBinderDrafts() {
+            const container = document.getElementById('binder-drafts-list');
+            container.innerHTML = '';
+
+            if (savedDrafts.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-ink-400">No drafts archived yet. Click "Save" on the desk to store your work.</div>`;
+                return;
+            }
+
+            savedDrafts.forEach((d, idx) => {
+                const item = document.createElement('div');
+                item.className = "p-3.5 bg-ink-950 border border-leather-800 rounded-xl flex items-center justify-between gap-3";
+                item.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <span class="text-[9px] text-amberGold font-bold px-1.5 py-0.2 rounded bg-amberGold/15 border border-amberGold/30">DRAFT #${savedDrafts.length - idx}</span>
+                            <span class="text-[10px] text-ink-400">${d.date} • ${d.words} words</span>
+                        </div>
+                        <h4 class="font-title text-xs font-bold text-parchment-100 truncate">${d.title}</h4>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="btn-load-draft px-2.5 py-1 bg-amberGold text-black font-bold rounded-lg text-xs">Load</button>
+                        <button class="btn-del-draft w-7 h-7 bg-ink-900 hover:bg-vermillion/20 hover:text-vermillion rounded-lg flex items-center justify-center text-ink-400 transition"><i class="fa-solid fa-trash text-[10px]"></i></button>
+                    </div>
+                `;
+
+                item.querySelector('.btn-load-draft').onclick = () => {
+                    document.getElementById('draft-title-input').value = d.title;
+                    document.getElementById('manuscript-editor').value = d.text;
+                    updateEditorMetrics();
+                    document.getElementById('binder-modal').classList.add('hidden');
+                    showToast(`Loaded draft: ${d.title}`);
+                };
+
+                item.querySelector('.btn-del-draft').onclick = (e) => {
+                    e.stopPropagation();
+                    savedDrafts = savedDrafts.filter(item => item.id !== d.id);
+                    localStorage.setItem('mythos_manuscript_drafts', JSON.stringify(savedDrafts));
+                    document.getElementById('saved-drafts-count').innerText = savedDrafts.length;
+                    renderBinderDrafts();
+                };
+
+                container.appendChild(item);
+            });
+        }
+
+        // Call Gemini 3 Flash for Muse Plot Twist
+        async function summonAiMuse(type) {
+            const editor = document.getElementById('manuscript-editor');
+            const currentDraft = editor.value.trim() || "A writer sits in a quiet room with a ticking clock and a closed letter on the desk.";
+            const responseBox = document.getElementById('ai-response-box');
+            responseBox.classList.remove('hidden');
+            responseBox.innerHTML = `<span class="text-amberGold"><i class="fa-solid fa-circle-notch fa-spin"></i> The Oracle Muse is consulting the ether...</span>`;
+
+            const instruction = type === 'twist' 
+                ? "You are an imaginative literary master (like Borges, Calvino, or Le Guin). Invent one single unexpected plot twist or psychological turn for this draft in 2-3 sentences."
+                : "You are a sensory poet. Suggest one striking, non-cliché sensory image (involving scent, thermal texture, or acoustic friction) to inject into this draft in 2 sentences.";
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{
+                        parts: [{ text: `${instruction}\n\nCurrent Draft:\n${currentDraft.substring(0, 1000)}` }]
+                    }]
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (text) {
+                    responseBox.innerHTML = `<p class="leading-relaxed">"${text.trim()}"</p>
+                    <button class="mt-2 text-amberGold text-[10px] font-bold hover:underline flex items-center gap-1" onclick="insertAiText('${encodeURIComponent(text.trim())}')">
+                        <i class="fa-solid fa-plus"></i> Stamp into Manuscript
+                    </button>`;
+                } else {
+                    responseBox.innerHTML = `<p>"The door creaks open, and the person standing there is wearing the coat you lost seven winters ago in Prague."</p>`;
+                }
+            } catch (err) {
+                responseBox.innerHTML = `<p>"The grandfather clock skips three seconds backwards, and the tea in your cup starts boiling again."</p>`;
+            }
+        }
+
+        window.insertAiText = function(encoded) {
+            const text = decodeURIComponent(encoded);
+            const editor = document.getElementById('manuscript-editor');
+            editor.value += `\n\n[MUSE INSPIRATION: ${text}]\n`;
+            updateEditorMetrics();
+            showToast("Muse inspiration stamped into manuscript!");
+        };
+
+        // --- DOM EVENT HOOKUPS ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCuratedPrompts();
+            updateEditorMetrics();
+            document.getElementById('saved-drafts-count').innerText = savedDrafts.length;
+
+            // Audio Toggle
+            document.getElementById('btn-toggle-audio').onclick = toggleAmbientAudio;
+
+            // Typewriter keyclicks on typing
+            document.getElementById('manuscript-editor').addEventListener('input', () => {
+                updateEditorMetrics();
+                playTypewriterClick();
+            });
+
+            // Quote cycle
+            document.getElementById('btn-reroll-quote').onclick = cycleQuote;
+            document.getElementById('btn-instant-ignition').onclick = () => {
+                drawObliqueCard();
+                cycleQuote();
+            };
+
+            // Genre pills
+            document.querySelectorAll('.genre-pill').forEach(btn => {
+                btn.onclick = () => {
+                    document.querySelectorAll('.genre-pill').forEach(b => {
+                        b.className = "genre-pill px-3 py-1.5 rounded-xl border border-leather-800 bg-ink-800 text-ink-300 hover:text-parchment-100 whitespace-nowrap transition";
+                    });
+                    btn.className = "genre-pill px-3 py-1.5 rounded-xl bg-amberGold text-black font-bold whitespace-nowrap transition";
+                    activeGenreFilter = btn.getAttribute('data-genre');
+                    renderCuratedPrompts();
+                };
+            });
+
+            // Slot Machine Buttons
+            document.getElementById('btn-spin-all').onclick = spinAllWheels;
+            document.querySelectorAll('.spin-single-btn').forEach(b => {
+                b.onclick = () => spinWheel(b.getAttribute('data-wheel'));
+            });
+            document.querySelectorAll('.lock-wheel-btn').forEach(b => {
+                b.onclick = () => toggleWheelLock(b.getAttribute('data-wheel'), b);
+            });
+
+            // Forge Plant
+            document.getElementById('btn-forge-plant').onclick = () => {
+                const s = document.getElementById('slot-setting-title').innerText;
+                const f = document.getElementById('slot-flaw-title').innerText;
+                const c = document.getElementById('slot-catalyst-title').innerText;
+                const r = document.getElementById('slot-constraint-title').innerText;
+                const editor = document.getElementById('manuscript-editor');
+                editor.value = `[CRUCIBLE FOUNDATION: Setting: ${s} • Flaw: ${f} • Catalyst: ${c} • Rule: ${r}]\n\n` + editor.value;
+                updateEditorMetrics();
+                showToast("Synthesized Crucible planted into manuscript!");
+            };
+
+            // Typography switchers
+            const editor = document.getElementById('manuscript-editor');
+            document.getElementById('font-serif').onclick = () => {
+                editor.className = editor.className.replace(/font-\w+/g, '') + ' font-book';
+                document.getElementById('font-serif').className = 'px-2.5 py-1 rounded-lg bg-amberGold text-black font-bold transition';
+                document.getElementById('font-typewriter').className = 'px-2.5 py-1 rounded-lg text-ink-400 hover:text-parchment-100 transition';
+                document.getElementById('font-sans').className = 'px-2.5 py-1 rounded-lg text-ink-400 hover:text-parchment-100 transition';
+            };
+            document.getElementById('font-typewriter').onclick = () => {
+                editor.className = editor.className.replace(/font-\w+/g, '') + ' font-typewriter';
+                document.getElementById('font-typewriter').className = 'px-2.5 py-1 rounded-lg bg-amberGold text-black font-bold transition';
+                document.getElementById('font-serif').className = 'px-2.5 py-1 rounded-lg text-ink-400 hover:text-parchment-100 transition';
+                document.getElementById('font-sans').className = 'px-2.5 py-1 rounded-lg text-ink-400 hover:text-parchment-100 transition';
+            };
+            document.getElementById('font-sans').onclick = () => {
+                editor.className = editor.className.replace(/font-\w+/g, '') + ' font-sans';
+                document.getElementById('font-sans').className = 'px-2.5 py-1 rounded-lg bg-amberGold text-black font-bold transition';
+                document.getElementById('font-serif').className = 'px-2.5 py-1 rounded-lg text-ink-400 hover:text-parchment-100 transition';
+                document.getElementById('font-typewriter').className = 'px-2.5 py-1 rounded-lg text-ink-400 hover:text-parchment-100 transition';
+            };
+            // Sprint Timer Hookups
+            document.getElementById('btn-sprint-timer').onclick = toggleSprint;
+            document.getElementById('btn-top-sprint').onclick = toggleSprint;
+
+            // Save Draft
+            document.getElementById('btn-save-draft').onclick = saveCurrentDraft;
+
+            // Binder Modal
+            document.getElementById('btn-open-binder').onclick = () => {
+                renderBinderDrafts();
+                document.getElementById('binder-modal').classList.remove('hidden');
+            };
+            document.getElementById('close-binder-modal').onclick = () => {
+                document.getElementById('binder-modal').classList.add('hidden');
+            };
+
+            // Oblique Modal
+            document.getElementById('btn-nav-oblique').onclick = drawObliqueCard;
+            document.getElementById('close-oblique-modal').onclick = () => {
+                document.getElementById('oblique-modal').classList.add('hidden');
+            };
+            document.getElementById('btn-draw-another-oblique').onclick = drawObliqueCard;
+            document.getElementById('btn-stamp-oblique').onclick = () => {
+                const t = document.getElementById('oblique-card-title').innerText;
+                const inst = document.getElementById('oblique-card-instruction').innerText;
+                editor.value += `\n\n[MIND-OPENER STRATEGY: ${t} — ${inst}]\n`;
+                updateEditorMetrics();
+                document.getElementById('oblique-modal').classList.add('hidden');
+                showToast("Mind-Opener strategy stamped as writing rule!");
+            };
+
+            // Quick Boosters
+            document.getElementById('btn-boost-invert').onclick = () => {
+                editor.value += "\n\n[RULE: Stop the planned action. Explore what the inanimate objects in the room are witnessing.]\n";
+                updateEditorMetrics();
+                showToast("Inversion rule added to manuscript!");
+            };
+            document.getElementById('btn-boost-sensory').onclick = () => {
+                editor.value += "\n\n[RULE: Banish all sight descriptions for the next paragraph. Describe purely through scent, weight, and temperature.]\n";
+                updateEditorMetrics();
+                showToast("Sensory restriction added!");
+            };
+
+            // Copy & Export Text
+            document.getElementById('btn-copy-manuscript').onclick = () => {
+                editor.select();
+                document.execCommand('copy');
+                showToast("Manuscript text copied to clipboard!");
+            };
+
+            document.getElementById('btn-download-txt').onclick = () => {
+                const blob = new Blob([editor.value], { type: 'text/plain;charset=utf-8' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = (document.getElementById('draft-title-input').value.trim() || 'manuscript') + '.txt';
+                link.click();
+                showToast("Manuscript exported as .txt file!");
+            };
+
+            // AI Muse Summon
+            document.getElementById('btn-ai-twist').onclick = () => summonAiMuse('twist');
+            document.getElementById('btn-ai-sensory').onclick = () => summonAiMuse('sensory');
+        });
+    </script>
+</body>
+</html>
